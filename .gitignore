@@ -1,0 +1,66 @@
+# ============================================================
+# HealthPredict AI - .gitignore
+# Only the necessary project files go to GitHub.
+#
+# KEPT (necessary, do NOT ignore):
+#   app.py, style.css, requirements.txt, .streamlit/config.toml
+#   models/*.pkl        -> app cannot predict without the models
+#   datasets/*.csv      -> Evaluation page needs the datasets
+#   notebooks/*.ipynb   -> training work (portfolio proof)
+#   samples/*.pdf       -> sample report for PDF demo
+#   README.md, APP_CODE_GUIDE.md, RUN_ME_WINDOWS.txt
+# ============================================================
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments (recreated from requirements.txt)
+.venv/
+venv/
+env/
+ENV/
+
+# Secrets - never push passwords or keys
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# IDE / editor settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+temp/
+tmp/
+
+# Generated downloads from the app (result summaries, history, reports)
+healthpredict_*.txt
+healthpredict_*.pdf
+healthpredict_*.csv
+
+# Project zip files / backups (GitHub is the backup now)
+*.zip
+
+# Python testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build files
+build/
+dist/
+*.egg-info/

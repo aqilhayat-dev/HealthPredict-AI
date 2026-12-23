@@ -1,0 +1,51 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1123 >>
+stream
+BT /F1 20 Tf 56 780 Td (HealthPredict AI - Sample Lab Report) Tj ET
+BT /F1 14 Tf 56 745 Td (Fictional Demo Patient - For Testing Only) Tj ET
+BT /F1 14 Tf 56 707 Td (Age: 52 years) Tj ET
+BT /F1 14 Tf 56 683 Td (Sex: Female) Tj ET
+BT /F1 14 Tf 56 659 Td (Pregnancies: 3) Tj ET
+BT /F1 14 Tf 56 635 Td (Glucose: 165 mg/dL) Tj ET
+BT /F1 14 Tf 56 611 Td (Blood Pressure: 148/92) Tj ET
+BT /F1 14 Tf 56 587 Td (BMI: 34.2) Tj ET
+BT /F1 14 Tf 56 563 Td (Insulin: 140) Tj ET
+BT /F1 14 Tf 56 539 Td (Skin Thickness: 32) Tj ET
+BT /F1 14 Tf 56 515 Td (Total Cholesterol: 255 mg/dL) Tj ET
+BT /F1 14 Tf 56 491 Td (Maximum Heart Rate: 138) Tj ET
+BT /F1 14 Tf 56 467 Td (ST Depression: 1.8) Tj ET
+BT /F1 14 Tf 56 443 Td (Chest Pain Type: Typical Angina) Tj ET
+BT /F1 14 Tf 56 419 Td (Fasting Blood Sugar > 120: Yes) Tj ET
+BT /F1 14 Tf 56 395 Td (Resting ECG: Normal) Tj ET
+BT /F1 14 Tf 56 371 Td (Exercise Induced Angina: Yes) Tj ET
+BT /F1 14 Tf 56 347 Td (Slope: Flat) Tj ET
+BT /F1 13 Tf 56 309 Td (This is a fictional sample report created only to test PDF extraction.) Tj ET
+BT /F1 13 Tf 56 285 Td (It is not a real medical report.) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1486
+%%EOF

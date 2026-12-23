@@ -1,0 +1,40 @@
+HealthPredict AI - Windows Run Guide
+===================================
+
+IMPORTANT: app.py must be in the same folder where you run the command.
+If PowerShell says "File does not exist: app.py", you are in the wrong folder.
+Run this first to find app.py:
+
+    Get-ChildItem -Recurse -Filter app.py
+
+Then go to the folder that contains app.py. Example:
+
+    cd C:\Users\hp\Downloads\HealthPredict-AI-Simple-Code
+
+Check that app.py is visible:
+
+    dir
+
+You should see app.py, requirements.txt, models, datasets and samples.
+
+First-time setup (run once):
+
+    python -m venv .venv
+    .venv\Scripts\activate
+    pip install -r requirements.txt
+
+Run the app:
+
+    streamlit run app.py
+
+If PowerShell blocks activation with an execution-policy error, run this once
+in the same PowerShell window, then activate again:
+
+    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+    .venv\Scripts\activate
+
+If "streamlit" is not recognised, use:
+
+    python -m streamlit run app.py
+
+Stop the app with Ctrl + C.
