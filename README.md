@@ -1,98 +1,121 @@
 # HealthPredict AI
 
-Streamlit app for diabetes and heart disease risk estimation using the saved Random Forest pipelines in `models/`.
+**Diabetes and Heart Disease Risk Prediction — University Semester Project**
+HealthPredict AI is a machine learning web application that estimates the risk pattern for diabetes and heart disease from clinical measurements. It was built as a university semester project to apply the machine learning concepts taught in class — Decision Tree and Random Forest — in a complete, usable product: data cleaning, model training, evaluation, and an interactive Streamlit interface.
 
-**Important:** HealthPredict AI is an educational university project. Its results are statistical estimates from machine learning models, **not a medical diagnosis**. Please consult a qualified healthcare professional about any health concern.
+Important: This is an educational project. Its results are statistical estimates from machine learning models, not a medical diagnosis. Please consult a qualified healthcare professional about any health concern.
 
-## What the app does
+Features
+Page	What it does
+Dashboard	Project overview, model performance summary, and prediction history with trend chart and CSV download
+Diabetes Prediction	Risk estimate from 8 clinical measurements, with sample patients, BMI calculator, attention values, and downloadable result summary (TXT/PDF)
+Heart Disease Prediction	Risk estimate from 11 clinical indicators, with the same guidance and download tools
+Combined Risk	Runs both models together and shows a combined cardio-metabolic score
+What-If Simulator	Move sliders for glucose, BMI, blood pressure, cholesterol, and more, and watch the estimate change live
+Health Report Analysis	Upload a text-based PDF lab report; values are extracted automatically, shown for review and editing, then used for prediction
+Evaluation	ROC curves, interactive decision-threshold trade-off, feature importance, and confusion matrices
+About Project	Datasets, preprocessing, and Decision Tree vs Random Forest comparison
+Additional details:
 
-1. **Dashboard** — project overview and model performance summary.
-2. **Diabetes Prediction** — estimate a diabetes risk pattern from 8 clinical measurements.
-3. **Heart Disease Prediction** — estimate a heart disease risk pattern from 11 clinical indicators.
-4. **Health Report Analysis** — upload a text-based PDF report, review extracted values, then predict.
-5. **About Project** — datasets, preprocessing, Decision Tree vs Random Forest comparison, confusion matrices and evaluation results.
+English / Urdu toggle for key guidance text
+Training-range warnings when an input falls outside the data the model learned from
+Plain-language "Values That Need Attention" after every prediction
+Sample lab report included in samples/ for testing PDF extraction
+How It Works
+The user enters clinical measurements manually, loads a sample patient, or uploads a PDF health report.
+For PDF reports, text is extracted with PyMuPDF and measurements are detected with pattern matching and plausibility checks. The user reviews and can edit every value before prediction.
+Inputs pass through the same preprocessing pipeline used in training (missing-value imputation and, for heart disease, one-hot encoding).
+A trained Random Forest model (100 trees) outputs a predicted class and probability.
+The result is presented with a risk band, attention values, warnings, and a downloadable summary.
+The app loads pre-trained models from models/ — it does not retrain on startup.
 
-## Viva enhancements in this version
+Datasets
+Dataset	Records	Features	Target
+Diabetes (Pima Indians Diabetes)	768	8 numerical	Outcome — 0 = no diabetes, 1 = diabetes
+Heart Disease (UCI, combined Cleveland / Hungary / Switzerland / VA Long Beach)	920	11 (5 numerical, 6 categorical)	Binary — 1 when the original num value is greater than 0
+Preprocessing
+Diabetes: A value of 0 in Glucose, BloodPressure, SkinThickness, Insulin, or BMI is medically impossible, so it is treated as missing and filled with the median inside the pipeline.
+Heart disease: Columns ca (66.4% missing) and thal (52.8% missing) were dropped. Numerical features use median imputation; categorical features use most-frequent imputation followed by one-hot encoding. A ColumnTransformer sends each column to its correct method.
+All preprocessing is inside a scikit-learn Pipeline, so training and the app apply exactly the same steps, and imputation values are learned from training data only.
+Both datasets use an 80/20 stratified train–test split (random_state=42).
+Models and Results
+Two models taught in class were trained and compared in the notebooks: Decision Tree and Random Forest. Random Forest performed better on unseen test data and was selected for the app.
 
-- **Sample Patient buttons** (Higher risk / Lower risk / Reset) for fast, repeatable demo testing.
-- **BMI Calculator** using height and weight: `BMI = weight (kg) / (height (m))²`.
-- **Model Comparison table** showing Decision Tree vs Random Forest test results.
-- **Confusion matrices** for the selected Random Forest models.
-- **Values That Need Attention** after each prediction, based on entered measurements and usual ranges.
-- **Training-Range Warnings** when age or missing measurements make an estimate less reliable.
-- **Downloadable Result Summary** (`.txt`) with entered values, probability, attention points and disclaimer.
-- **Sample lab report PDF** in `samples/sample_lab_report.pdf` (fictional demo values) for testing PDF extraction.
-
-The trained model files and reported test results are unchanged in this enhanced version.
-
-## Competition enhancements (v2)
-
-- **Combined Risk page:** both models together with a combined cardio-metabolic score and shared attention values.
-- **What-If Simulator:** move glucose/BMI/BP/cholesterol sliders and watch the Random Forest estimate change live.
-- **Evaluation page:** ROC curves (Diabetes ROC-AUC 0.821, Heart ROC-AUC 0.897), an interactive threshold trade-off (sensitivity vs false alarms), and Random Forest feature importance.
-- **Prediction history & trends:** every check this session is listed, charted and downloadable as CSV.
-- **PDF result reports:** download a one-page PDF summary in addition to the text summary.
-- **English / Urdu toggle** for key guidance text (hero, disclaimer, result headings).
-- **Redesigned competition UI:** gradient mesh background, glass cards, animated hero ECG, gradient metrics and buttons, themed Streamlit config.
-
-Evaluation metrics are recomputed from the saved models on the same stratified 80/20 test split used in the notebooks, so accuracy and confusion matrices reproduce the reported results exactly.
-
-## Models and results
-
-Two models taught in class were trained and compared in the notebooks: **Decision Tree** and **Random Forest** (100 trees, `random_state=42`). Random Forest performed better on unseen test data and was selected for the app.
-
-| Disease | Decision Tree Accuracy | Random Forest Accuracy | RF Precision | RF Recall | RF F1 |
-|---|---:|---:|---:|---:|---:|
-| Diabetes | 68.18% | 76.62% | 70% | 59% | 64% |
-| Heart disease | 76.09% | 79.89% | 78% | 88% | 83% |
-
+Disease	Decision Tree Accuracy	Random Forest Accuracy	RF Precision	RF Recall	RF F1	RF ROC-AUC
+Diabetes	68.18%	76.62%	70%	59%	64%	0.821
+Heart disease	76.09%	79.89%	78%	88%	83%	0.897
 Confusion matrices (Random Forest, test set):
 
-- Diabetes: `[[86, 14], [22, 32]]` — 86 TN, 14 FP, 22 FN, 32 TP (154 test records)
-- Heart disease: `[[57, 25], [12, 90]]` — 57 TN, 25 FP, 12 FN, 90 TP (184 test records)
+Diabetes: [[86, 14], [22, 32]] — 154 test records
+Heart disease: [[57, 25], [12, 90]] — 184 test records
+The Evaluation page recomputes these results live from the saved models on the same test split, so the numbers in the app reproduce the notebook results exactly.
 
-## Datasets and preprocessing
-
-- **Diabetes:** 768 records, 8 features. A 0 in Glucose, BloodPressure, SkinThickness, Insulin and BMI means "not measured", so it is converted to missing and filled with the median inside the pipeline.
-- **Heart disease:** 920 UCI records, 11 model features. Target is 1 when `num > 0`. Columns `ca` and `thal` were dropped because of many missing values. Numerical features use median imputation; categorical features use most-frequent imputation and one-hot encoding.
-- Both models use an 80/20 stratified train-test split.
-
-## Setup
-
-Windows:
-
-```
+Tech Stack
+Python 3.11+
+Streamlit — web interface
+scikit-learn — Decision Tree, Random Forest, preprocessing pipelines
+pandas / NumPy — data handling
+PyMuPDF — PDF text extraction and report generation
+Joblib — saving and loading trained models
+Project Structure
+text
+HealthPredict-AI/
+├── app.py                  # Streamlit application
+├── style.css               # Custom UI styling
+├── requirements.txt        # Python dependencies
+├── README.md
+├── APP_CODE_GUIDE.md       # Guide to the app.py code sections
+├── RUN_ME_WINDOWS.txt      # Quick run instructions for Windows
+├── .streamlit/
+│   └── config.toml         # Streamlit theme configuration
+├── datasets/
+│   ├── diabetes.csv
+│   └── heart_disease_uci.csv
+├── models/
+│   ├── diabetes_random_forest.pkl
+│   └── heart_disease_random_forest.pkl
+├── notebooks/
+│   ├── 01_diabetes_analysis.ipynb
+│   └── 02_heart_disease_analysis.ipynb
+└── samples/
+    └── sample_lab_report.pdf
+Getting Started
+Windows
+powershell
+git clone https://github.com/YOUR-USERNAME/HealthPredict-AI.git
+cd HealthPredict-AI
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
-```
-
-macOS / Linux:
-
-```
+macOS / Linux
+bash
+git clone https://github.com/YOUR-USERNAME/HealthPredict-AI.git
+cd HealthPredict-AI
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 streamlit run app.py
-```
+Then open the local address Streamlit shows in your browser (usually http://localhost:8501).
 
-Requires Python 3.11+. Do not retrain: the app loads `models/*.pkl` as they are.
+Quick test: open Diabetes Prediction, click the Higher risk sample patient, and predict — the model returns about 91%. The Lower risk sample returns about 2%. For heart disease, the samples return about 84% and 3%.
 
-## Viva demo guide (2 minutes)
+Limitations
+Diabetes recall is 59% — the model missed 22 of 54 positive test cases. This is the project's main limitation, and it is reported honestly in the app. For health screening, missing a sick patient (false negative) is more serious than a false alarm.
+The datasets are small and historical; results may not generalise to other populations.
+PDF extraction works on text-based reports only. Scanned reports would need OCR, which is planned as future work.
+Probabilities are model estimates, not clinically validated risks.
+Future Work
+Improve diabetes recall with threshold tuning, class weighting, and cross-validation
+Add OCR support for scanned lab reports
+Add per-prediction explanations (for example, SHAP values)
+Collect a larger, more recent dataset and validate on an external population
+Deploy the app online for public demo access
+Author
+Aqeel Abbas — BSE, 4th Semester
 
-1. Open the **Dashboard** and introduce the project: two diseases, two compared models, Random Forest selected, PDF report support.
-2. Open **Diabetes Prediction**, click **Load sample: Higher risk**, then **Predict diabetes risk**. Explain the probability, attention values and disclaimer.
-3. Click **Load sample: Lower risk** and predict again to show the contrast.
-4. Open **Heart Disease Prediction** and repeat with one sample patient.
-5. Open **Health Report Analysis**, download/upload `samples/sample_lab_report.pdf`, show extracted values, complete any missing field, then predict.
-6. Open **About Project** and explain the Decision Tree vs Random Forest table and one confusion matrix.
-7. Close with limitations: small/older datasets, diabetes recall is low, text-PDF extraction only (OCR is future work), and no clinical validation.
+University semester project for the Artificial Intelligence course.
 
-## Limitations and future work
+License
+This project was created for educational purposes. The datasets belong to their original owners (Pima Indians Diabetes dataset; UCI Heart Disease dataset).
 
-- Diabetes recall (59%) means some positive cases are missed; improving recall is the first future improvement.
-- Datasets are small and may not represent every population.
-- Some model inputs are not available in routine reports.
-- PDF extraction works for text-based PDFs; scanned reports need OCR.
-- Future work: larger/local data, recall-focused threshold tuning, explainability, OCR, Urdu support, live deployment and clinical validation with healthcare professionals.
